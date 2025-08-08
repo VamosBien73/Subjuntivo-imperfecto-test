@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test Subjuntivo Imperfecto</title>
+<style>
+    body {font-family: Arial, sans-serif; background: #f8f8f8; margin: 20px;}
+    h2 {color: #b30000; text-align: center;}
+    .question {margin-bottom: 20px; background: white; padding: 15px; border-radius: 8px;}
+    .option {display: block; margin-top: 5px; padding: 10px; background: #eee; border-radius: 6px; cursor: pointer; user-select: none;}
+    .option:hover {background: #ddd;}
+    .correct {background-color: #c8f7c5 !important;}
+    .incorrect {background-color: #f7c5c5 !important;}
+    #result {font-size: 1.2em; font-weight: bold; margin-top: 20px; text-align: center;}
+    #controls {display:flex; gap:10px; justify-content:center; align-items:center; flex-wrap:wrap;}
+    button {padding: 10px 16px; font-size: 16px; border: none; border-radius: 6px; cursor: pointer;}
+    #show {background:#b30000; color:#fff;}
+    #reset {background:#444; color:#fff;}
+</style>
+</head>
+<body>
+
+<h2>📝 Test: Subjuntivo Imperfecto (20 Soruluk)</h2>
+
+<div id="quiz" aria-live="polite"></div>
+<div id="controls">
+  <button id="show" onclick="showResult()">Puanımı Göster</button>
+  <button id="reset" onclick="resetQuiz()">Sıfırla</button>
+</div>
+<div id="result" role="status" aria-live="polite"></div>
+
+<script>
+const questions = [
+    {q: "Si yo ___ más tiempo, viajaría por el mundo.", options: ["tendré","tuviera","tuviese","tengo"], correct: "tuviese"},
+    {q: "Era importante que tú me ___ la verdad.", options: ["dijeras","decías","digas","dijiste"], correct: "dijeras"},
+    {q: "No pensé que ellos ___ tan rápido.", options: ["corren","corrieran","corrieron","corrían"], correct: "corrieran"},
+    {q: "Ojalá que María ___ aquí conmigo.", options: ["estuviera","estuvo","esté","estaba"], correct: "estuviera"},
+    {q: "Me sorprendió que tú no me ___ ayer.", options: ["llamaras","llamaste","llamas","llamabas"], correct: "llamaras"},
+    {q: "Si nosotros ___ dinero, compraríamos una casa.", options: ["tuviéramos","tuvimos","teníamos","tenemos"], correct: "tuviéramos"},
+    {q: "Quería que ustedes me ___ pronto.", options: ["avisaran","avisaron","avisan","avisaban"], correct: "avisaran"},
+    {q: "No creía que él ___ tan tarde.", options: ["llegara","llegó","llegue","llegaba"], correct: "llegara"},
+    {q: "Era necesario que yo ___ temprano.", options: ["me levantara","me levanté","me levanto","me levantaba"], correct: "me levantara"},
+    {q: "Si ella me ___ antes, habría venido.", options: ["avisara","avisó","avise","avisaba"], correct: "avisara"},
+    {q: "Me pidió que le ___ el libro.", options: ["prestara","presté","presto","prestaba"], correct: "prestara"},
+    {q: "Si tú ___ en Madrid, podríamos vernos.", options: ["vivieras","viviste","vives","vivías"], correct: "vivieras"},
+    {q: "Era mejor que nosotros no lo ___.", options: ["supiéramos","supimos","sabemos","sabíamos"], correct: "supiéramos"},
+    {q: "No pensaba que Juan ___ tan simpático.", options: ["fuera","fue","es","era"], correct: "fuera"},
+    {q: "Ojalá que ellos no se ___ tarde.", options: ["durmieran","durmieron","duermen","dormían"], correct: "durmieran"},
+    {q: "Si ustedes ___ tiempo, iríamos al cine.", options: ["tuvieran","tuvieron","tienen","tenían"], correct: "tuvieran"},
+    {q: "Quería que Ana me lo ___.", options: ["explicara","explicó","explica","explicaba"], correct: "explicara"},
+    {q: "Era imposible que tú no lo ___.", options: ["supieras","supiste","sabes","sabías"], correct: "supieras"},
+    {q: "No creía que ellos ___ tan rápido.", options: ["corrieran","corrieron","corren","corrían"], correct: "corrieran"},
+    {q: "Si Pedro ___ aquí, estaría feliz.", options: ["estuviera","estuvo","está","estaba"], correct: "estuviera"}
+];
+
+let score = 0;
+let answered = Array(questions.length).fill(false);
+
+function renderQuiz() {
+    const quizDiv = document.getElementById("quiz");
+    quizDiv.innerHTML = "";
+    questions.forEach((item, index) => {
+        const qDiv = document.createElement("div");
+        qDiv.className = "question";
+        qDiv.setAttribute("data-index", index);
+        qDiv.innerHTML = `<strong>${index+1}.</strong> ${item.q}`;
+        item.options.forEach(opt => {
+            const optDiv = document.createElement("span");
+            optDiv.className = "option";
+            optDiv.textContent = opt;
+            optDiv.onclick = function() { handleClick(index, optDiv, opt); };
+            qDiv.appendChild(optDiv);
+        });
+        quizDiv.appendChild(qDiv);
+    });
+}
+
+function handleClick(index, element, choice){
+    if(answered[index]) return;
+    const correct = questions[index].correct;
+    if(choice === correct){
+        element.classList.add("correct");
+        score++;
+    } else {
+        element.classList.add("incorrect");
+        // highlight correct one
+        const parent = element.parentElement;
+        [...parent.querySelectorAll(".option")].forEach(o => {
+            if(o.textContent === correct){ o.classList.add("correct"); }
+        });
+    }
+    answered[index] = true;
+    // disable all options in this question
+    const parent = element.parentElement;
+    [...parent.querySelectorAll(".option")].forEach(o => o.style.pointerEvents = "none");
+}
+
+function showResult() {
+    const total = questions.length;
+    const percent = Math.round((score/total)*100);
+    document.getElementById("result").textContent = `✅ Toplam Puanınız: ${score} / ${total} (${percent}%)`;
+}
+
+function resetQuiz(){
+    score = 0;
+    answered = Array(questions.length).fill(false);
+    renderQuiz();
+    document.getElementById("result").textContent = "";
+}
+
+renderQuiz();
+</script>
+
+</body>
+</html>
